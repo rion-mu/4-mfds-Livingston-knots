@@ -52,8 +52,8 @@ If a search fails, the corresponding check remains inconclusive.
 2. **Hyperbolicity and volume.** [verify_geometry.py](verify_geometry.py)
    checks that every integer slope of maximal cusp length at most the
    indicated bound lies in the corresponding range below. It certifies
-   hyperbolicity and bounds the volumes of $\operatorname{int}(E_K)$,
-   $\operatorname{int}(E_J)$ and all 64 fillings, including $M_{-2}$ and $N_0$.
+   hyperbolicity and bounds the volumes of $E_K$,
+   $E_J$ and all 64 fillings, including $M_{-2}$ and $N_0$.
 3. **Finite quotients.** [verify_finite_quotients.py](verify_finite_quotients.py)
    checks that $\pi_1(M_{-2})$ surjects onto $Q=\mathrm{PSL}(2,7)$ and
    $\pi_1(E_J)$ does not. Since $\pi_1(N_m)$ is a quotient of $\pi_1(E_J)$,
@@ -70,7 +70,7 @@ Compare the two exterior intervals with the exterior bounds in Section 2 and the
 with the tables for $M_n$ and $N_m$ in the paper. The script prints fractions
 with denominator $10^6$, so, for example, `6127917/1000000` means $6.127917$.
 
-The geometry script calculates each reported interval directly from a verified
+The geometry script calculates each returned interval directly from a verified
 enclosure $[L,U]$. It sets $k=\lfloor 10^6 L\rfloor$ and prints an interval
 only when the following strict containment holds.
 
@@ -79,22 +79,12 @@ $$
 $$
 
 If the enclosure touches or crosses a grid boundary, the script increases the
-precision from 100 to 200 and then to 400 bits as needed. For a given volume,
-at most one integer $k$ can satisfy this condition. The calculation uses no
-preassigned volume table.
+precision from 100 to 200 and then to 400 bits as necessary. For a given volume,
+at most one integer $k$ can satisfy this condition.
 
-The finite quotient script reports the number of epimorphism orbits under
+The finite quotient script returns the number of epimorphism orbits under
 postcomposition by automorphisms of $Q$. The expected output is
-`Epimorphism orbits: M_-2 = 1 EJ = 0`. The proof uses only positivity for
-$M_{-2}$ and zero for $E_J$.
-
-## Scope of the computation
-
-Check the transcription of the diagram, the component correspondence and
-the framings against Livingston's Figure 1 (*Houston Journal of Mathematics*
-**11** (1985), 523–533, p. 525). The paper treats the zero framings and the
-longer slopes, applies the Futer–Kalfagianni–Purcell bounds and compares the
-volume intervals. These steps are outside the automated checks.
+`Epimorphism orbits: M_-2 = 1 EJ = 0`.
 
 ## License
 
